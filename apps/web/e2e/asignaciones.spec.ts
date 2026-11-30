@@ -59,10 +59,10 @@ test('administrador asigna, reemplaza y retira directores de una carrera', async
   // Retira el director.
   await page.getByRole('button', { name: 'Retirar Persona ficticia 11' }).click();
   await expect(page.getByRole('dialog', { name: 'Retirar director' })).toBeVisible();
-  const revokeResponse = page.waitForResponse(response => response.request().method() === 'DELETE' && response.url().includes('/directors/'));
+  const revokeResponse = page.waitForResponse(response => response.request().method() === 'DELETE');
   await page.getByRole('button', { name: 'Confirmar retiro' }).click();
   const response = await revokeResponse;
-  console.log(`REVOKE_STATUS=${response.status()} URL=${response.url()}`);
+  expect(response.status(), `Retiro fallido en ${response.url()}`).toBe(204);
   await expect(page.getByRole('row', { name: /Persona ficticia 11/ }).getByText('NO_VIGENTE')).toBeVisible({ timeout: 10000 });
 });
 
