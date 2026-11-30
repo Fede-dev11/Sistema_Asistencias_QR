@@ -63,7 +63,7 @@ test('administrador asigna, reemplaza y retira directores de una carrera', async
   await page.getByRole('button', { name: 'Confirmar retiro' }).click();
   const response = await revokeResponse;
   expect(response.status(), `Retiro fallido en ${response.url()}`).toBe(204);
-  await expect(page.getByRole('row', { name: /Persona ficticia 11/ }).getByText('NO_VIGENTE')).toBeVisible({ timeout: 10000 });
+  await expect(page.getByRole('row', { name: /Persona ficticia 11/ }).getByText('No vigente')).toBeVisible({ timeout: 10000 });
 });
 
 test('administrador filtra en cascada carrera → paralelo → clase → persona y asigna responsable', async ({ page }) => {
